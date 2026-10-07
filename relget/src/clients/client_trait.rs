@@ -23,8 +23,8 @@ pub trait RelgetClient {
     /// satisfies `tag_filter`.
     ///
     /// Use this when a repo mixes stable and nightly/dated releases under different tag schemes
-    /// (e.g. rust-analyzer uses `v0.3.x` for stable and `YYYY-MM-DD` for nightly). Fetches up to
-    /// 100 releases to survive long nightly streaks.
+    /// (e.g. the upstream rust-analyzer repo uses `v0.3.x` for stable and `YYYY-MM-DD` for
+    /// nightly). Fetches up to 100 releases to survive long nightly streaks.
     fn latest_release_where(
         &self, owner: &str, repo: &str, tag_filter: &dyn Fn(&str) -> bool,
     ) -> Result<ReleaseMetadata>;

@@ -232,7 +232,8 @@ let you override that behavior:
 
   // Scan the release body for a version string before falling back to the tag.
   // Use when the tag format (e.g. CalVer "2026-05-18") is not the same value the
-  // binary reports at runtime (e.g. "0.3.2904"). See rust-analyzer.jsonc for an example.
+  // binary reports at runtime (e.g. "0.3.2904"). Upstream rust-analyzer releases look
+  // like this: CalVer tags, with the comparable version only in the release body.
   "try_in_body": false
 }
 ```

@@ -1,5 +1,7 @@
 ## unreleased
 
+- feat: removed rust-analyzer (install it with `rustup component add rust-analyzer`)
+
 ## v0.8.5 (2026-09-29)
 
 - feat: added [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter)

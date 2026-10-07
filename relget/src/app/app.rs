@@ -247,8 +247,8 @@ impl App {
     /// **Asymmetry with `download()`**: this method may select a filtered release via
     /// `latest_release_where`, but `download()` always calls `latest_release()` unconditionally.
     /// If `tag_starts_with` is in use, version comparison and the actual download may therefore
-    /// reference different releases — intentional design for apps like `rust-analyzer` where
-    /// CalVer tags coexist with a different stable-release tag scheme.
+    /// reference different releases — intentional design for repos where CalVer tags coexist
+    /// with a different stable-release tag scheme (e.g. upstream rust-analyzer).
     pub fn released_version(&self) -> Result<AppVersion> {
         let (owner, repo) = Self::owner_repo(&self.entry.url);
         let release = match &self.entry.released_version_parse {

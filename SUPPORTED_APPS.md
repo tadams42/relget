@@ -43,9 +43,6 @@ Linters, formatters and various coding helpers.
 - [ruff](https://github.com/astral-sh/ruff)
   Extremely fast Python linter and code formatter from authors of `uv`
 
-- [rust-analyzer](https://github.com/rust-lang/rust-analyzer)
-  Rust language server providing IDE integration
-
 - [scc](https://github.com/boyter/scc)
   Fast and accurate code counter with complexity calculations - better `cloc`
 
