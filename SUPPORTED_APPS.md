@@ -89,6 +89,9 @@ Docker, container and virtual machine management tools.
 - [lazydocker](https://github.com/jesseduffield/lazydocker)
   Terminal UI for Docker containers, images, and compose
 
+- [vm-curator](https://github.com/mroboff/vm-curator)
+  TUI to build and manage QEMU/KVM virtual machines for desktop use, with working 3D acceleration (para-virtualized and pass-through)
+
 ## Data Processing
 
 Tools for processing JSON, YAML, CSV and other data formats.

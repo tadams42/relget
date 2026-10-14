@@ -1,0 +1,14 @@
+{
+  "id": "vm-curator",
+  "category_id": "containers",
+  "description": "TUI to build and manage QEMU/KVM virtual machines for desktop use, with working 3D acceleration (para-virtualized and pass-through)",
+  "url": "https://github.com/mroboff/vm-curator",
+  "binaries": [
+    { "id": 1, "name": "vm-curator", "version_cmdline": "--version", "is_main": true }
+  ],
+  "assets": [
+    { "id": 1, "type": "archive", "starts_with": "vm-curator-", "ends_with": "-linux-x86_64.tar.gz" }
+  ],
+  "shell_completions": [],
+  "man_pages": []
+}
