@@ -67,9 +67,9 @@ Linters, formatters and various coding helpers.
 - [vacuum](https://github.com/daveshanley/vacuum)
   World's fastest OpenAPI 3 / Swagger linter and quality tool
 
-## Containers
+## Containers and VMs
 
-Docker and container management tools.
+Docker, container and virtual machine management tools.
 
 - [ctop](https://github.com/bcicen/ctop)
   Top-like interface for container metrics

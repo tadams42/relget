@@ -1,5 +1,6 @@
 ## unreleased
 
+- feat: renamed category "Containers" to "Containers and VMs"
 - feat: removed rust-analyzer (install it with `rustup component add rust-analyzer`)
 
 ## v0.8.5 (2026-09-29)

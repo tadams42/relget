@@ -7,8 +7,8 @@
     },
     {
       "id": "containers",
-      "title": "Containers",
-      "description": "Docker and container management tools."
+      "title": "Containers and VMs",
+      "description": "Docker, container and virtual machine management tools."
     },
     {
       "id": "data_processing",
