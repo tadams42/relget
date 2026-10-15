@@ -1,5 +1,7 @@
 ## unreleased
 
+## v0.8.6 (2026-10-15)
+
 - feat: added [vm-curator](https://github.com/mroboff/vm-curator)
 - feat: renamed category "Containers" to "Containers and VMs"
 - feat: removed rust-analyzer (install it with `rustup component add rust-analyzer`)
