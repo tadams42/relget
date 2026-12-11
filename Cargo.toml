@@ -4,8 +4,8 @@ default-members = ["relget"]
 resolver = "3"
 
 [workspace.lints.rust]
-future-incompatible = "warn"
-nonstandard-style = "deny"
+future_incompatible = "warn"
+nonstandard_style = "deny"
 
 [workspace.lints.clippy]
 uninlined_format_args = "warn"
