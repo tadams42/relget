@@ -4,6 +4,9 @@
 
 Linters, formatters and various coding helpers.
 
+- [actionlint](https://github.com/rhysd/actionlint)
+  Static checker for GitHub Actions workflow files
+
 - [ast-grep](https://github.com/ast-grep/ast-grep)
   Fast code search, lint, and rewriting using AST patterns
 

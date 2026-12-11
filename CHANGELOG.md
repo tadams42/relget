@@ -1,5 +1,7 @@
 ## unreleased
 
+- feat: added [actionlint](https://github.com/rhysd/actionlint)
+
 ## v0.8.6 (2026-10-15)
 
 - feat: added [vm-curator](https://github.com/mroboff/vm-curator)
