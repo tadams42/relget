@@ -61,7 +61,7 @@ Take the new version from its `Upgrading relget from ... to ...` line. The warni
 
 ```sh
 cargo +nightly fmt --all --check
-cargo clippy --no-deps --workspace --all-targets --locked
+cargo clippy --no-deps --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 cargo build --release --locked --target x86_64-unknown-linux-musl
 ```
@@ -69,8 +69,9 @@ cargo build --release --locked --target x86_64-unknown-linux-musl
 The last command is the build that GitHub Actions runs. It uses its own target directory, so run it
 in parallel with the others. Its setup is in `DEV_NOTES.md`, "`musl` build locally".
 
-Clippy warnings don't block the release. Mention them in the report. Fix any other failure when its
-cause is clear and the fix is small, in its own commit, then repeat step 2. Otherwise **stop**.
+Clippy warnings block the release. A Rust update can add lints that fail on unchanged code. Fix a
+failure when its cause is clear and the fix is small, in its own commit, then repeat steps 2 and 3.
+Otherwise **stop**.
 
 ## 4. Bump, commit and tag
 
@@ -134,5 +135,5 @@ If any check fails, **stop** and report it.
 
 ## 7. Report
 
-Give the old and new version, the release commit hash, the link to the GitHub release, its changelog
-entries, and any clippy warnings from step 3.
+Give the old and new version, the release commit hash, the link to the GitHub release, and its
+changelog entries.
