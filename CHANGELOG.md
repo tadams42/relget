@@ -1,5 +1,6 @@
 ## unreleased
 
+
 ## v0.8.7 (2026-12-29)
 
 - feat: added [actionlint](https://github.com/rhysd/actionlint)

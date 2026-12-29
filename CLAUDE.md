@@ -34,8 +34,8 @@ App definitions live in `relget/src/registry/data/<letter>/<app-id>.jsonc`. `rel
 
 ## Adding a new app
 
-To add support for a new app, see the **[Contributing a new app](README.md#contributing-a-new-app)**
-section in `README.md`. All app definitions live in `relget/src/registry/data/<letter>/<app-id>.jsonc` — no
+To add support for a new app, see the **[Contributing a new app](DEV_NOTES.md#contributing-a-new-app)**
+section in `DEV_NOTES.md`. All app definitions live in `relget/src/registry/data/<letter>/<app-id>.jsonc` — no
 Rust code is required.
 
 ## Token handling
