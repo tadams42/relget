@@ -2,62 +2,31 @@
 
 ## Releasing new version
 
-### 1. update release docs
+Run this in Claude Code:
 
-First, make sure git work tree is clean - commit or stash all the changes. Then, ensure
-`README.md` and `CHANGELOG.md` are up to date:
-
-```sh
-cargo xtask update-docs
+```text
+/release          # patch
+/release minor    # or major, or an explicit version like 0.9.0
 ```
 
-Then edit `CHANGELOG.md` if needed.
+It commits pending work, updates the docs, runs the checks, bumps the version, tags, pushes, and
+confirms that GitHub published the release. It doesn't ask for confirmation. The steps are in
+[`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md), and all of them can also be
+run by hand.
 
-⚠️ Do not change `## unreleased` section header, this will be handled automatically by
-release process. If `## unreleased` is missing from `CHANGELOG.md`, `cargo xtask
-update-docs` will fail. The heading must be exactly `## unreleased` (lowercase, no
-trailing whitespace).
+**Pushing a `v*` tag is what releases.** It starts `.github/workflows/release.yml`, which builds the
+`musl` binary and creates the `GitHub` release. The release body is the `## vX.Y.Z (...)` section of
+`CHANGELOG.md` and a **Full Changelog** comparison link. No CI runs on `main`, so run the checks
+before pushing the tag.
 
-Once satisfied, commit your changes, if there are any.
+Things to know when releasing by hand:
 
-```sh
-git add README.md CHANGELOG.md
-git commit -m "build: updated docs for next release."
-```
-
-⚠️ `git` message for this commit must be prefixed by `build:`
-
-### 2. Run cargo-release
-
-```sh
-cargo release patch             # or: minor / major; this is dry run for preview only
-cargo release patch --execute   # or: minor / major; actually updates version
-```
-
-This produces a **single commit** that:
-- Renames `## unreleased` → `## vX.Y.Z (YYYY-MM-DD)` in `CHANGELOG.md` and re-seeds a
-  blank `## unreleased` heading for the next cycle
-- Bumps the version in `Cargo.toml` / `Cargo.lock`
-- Creates the git tag `vX.Y.Z`
-
-The commit message will be `build: bumped version to vX.Y.Z`.
-
-### 3. Push
-
-```sh
-git push && git push --tags
-```
-
-This pushes both the commit and the tag. The `GitHub Actions` release workflow fires on
-the tag, extracts the `## vX.Y.Z (...)` section from `CHANGELOG.md` as the release body,
-and appends a **Full Changelog** comparison link.
-
-`push = false` in the workspace `Cargo.toml` means `cargo-release` never pushes
-automatically. Always use `git push --follow-tags`.
-
-If `CHANGELOG.md` does not contain a `## vX.Y.Z (...)` section matching the pushed tag,
-the `GitHub` release is created with an empty body. If you'd followed above instructions
-correctly, this should never happen.
+- `cargo xtask update-docs` needs a heading that is exactly `## unreleased` (lowercase, no trailing
+  whitespace) in `CHANGELOG.md`. It overwrites everything in that section, so make manual edits
+  after running it. `cargo release` renames the heading, so don't change it yourself.
+- `cargo release` never pushes, because the workspace `Cargo.toml` sets `push = false`.
+- `cargo release` creates lightweight tags, and `git push --follow-tags` skips those. Push the tag
+  by name: `git push --atomic origin main vX.Y.Z`.
 
 ## `musl` build locally
 
