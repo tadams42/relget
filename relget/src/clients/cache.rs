@@ -129,14 +129,11 @@ impl ReleaseMetadata {
 
     /// Names of all release assets (`assets[].name` in the JSON).
     pub fn asset_names(&self) -> Vec<String> {
-        self.data["assets"]
-            .as_array()
-            .map(|a| {
-                a.iter()
-                    .filter_map(|v| v["name"].as_str().map(std::string::ToString::to_string))
-                    .collect()
-            })
-            .unwrap_or_default()
+        self.data["assets"].as_array().map_or_default(|a| {
+            a.iter()
+                .filter_map(|v| v["name"].as_str().map(std::string::ToString::to_string))
+                .collect()
+        })
     }
 
     /// Returns the name of the first asset matching `predicate`, or an error.
