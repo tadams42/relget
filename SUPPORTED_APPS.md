@@ -73,6 +73,9 @@ Linters, formatters and various coding helpers.
 - [vacuum](https://github.com/daveshanley/vacuum)
   World's fastest OpenAPI 3 / Swagger linter and quality tool
 
+- [watchexec](https://github.com/watchexec/watchexec)
+  Runs commands when watched files change
+
 ## Containers and VMs
 
 Docker, container and virtual machine management tools.
