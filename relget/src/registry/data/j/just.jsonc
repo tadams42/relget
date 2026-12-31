@@ -1,0 +1,54 @@
+{
+  "id": "just",
+  "category_id": "coding",
+  "description": "Command runner for project-specific tasks, with recipes stored in a `justfile`",
+  "url": "https://github.com/casey/just",
+  "binaries": [
+    {
+      "id": 1,
+      "name": "just",
+      "version_cmdline": "--version",
+      "is_main": true
+    }
+  ],
+  "assets": [
+    {
+      "id": 1,
+      "type": "archive",
+      "starts_with": "just-",
+      "ends_with": "-x86_64-unknown-linux-musl.tar.gz"
+    }
+  ],
+  "shell_completions": [
+    {
+      "shell": "bash",
+      "self_generated": {
+        "binary_id": 1,
+        "command": "--completions bash"
+      }
+    },
+    {
+      "shell": "zsh",
+      "self_generated": {
+        "binary_id": 1,
+        "command": "--completions zsh"
+      }
+    },
+    {
+      "shell": "fish",
+      "self_generated": {
+        "binary_id": 1,
+        "command": "--completions fish"
+      }
+    }
+  ],
+  "man_pages": [
+    {
+      "section": 1,
+      "self_generated": {
+        "binary_id": 1,
+        "command": "--man"
+      }
+    }
+  ]
+}

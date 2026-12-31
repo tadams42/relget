@@ -1,5 +1,6 @@
 ## unreleased
 
+- feat: added [just](https://github.com/casey/just)
 
 ## v0.8.7 (2026-12-29)
 

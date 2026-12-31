@@ -22,6 +22,9 @@ Linters, formatters and various coding helpers.
 - [hyperfine](https://github.com/sharkdp/hyperfine)
   Command-line benchmarking tool
 
+- [just](https://github.com/casey/just)
+  Command runner for project-specific tasks, with recipes stored in a `justfile`
+
 - [mailpit](https://github.com/axllent/mailpit)
   Email and SMTP testing tool with a web interface to view captured emails
 
